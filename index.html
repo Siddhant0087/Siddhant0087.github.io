@@ -187,6 +187,10 @@
       list-style: none;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     :focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 3px;
@@ -1623,10 +1627,44 @@
 
     .modal-dialog.resume-dialog {
       max-width: 880px;
+      height: 92vh;
       max-height: 92vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
+    }
+
+    .resume-view-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      gap: 2px;
+    }
+
+    .resume-view-btn {
+      padding: 5px 11px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .resume-view-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .resume-view-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
     }
 
     .modal-backdrop.open .modal-dialog {
@@ -1710,6 +1748,22 @@
       padding: 24px;
       background: #1e293b;
       flex: 1;
+    }
+
+    .resume-viewport.pdf-mode {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .resume-pdf-frame {
+      width: 100%;
+      height: 100%;
+      flex: 1;
+      border: none;
+      background: #1e293b;
+      display: block;
     }
 
     .resume-sheet {
@@ -1943,7 +1997,7 @@
     /* ==========================================================================
        RESPONSIVE BREAKPOINTS
        ========================================================================== */
-    @media (max-width: 980px) {
+    @media screen and (max-width: 980px) {
       .hero-grid,
       .edu-grid,
       .contact-panel {
@@ -1963,7 +2017,7 @@
       }
     }
 
-    @media (max-width: 780px) {
+    @media screen and (max-width: 780px) {
       .nav-links,
       .nav-download-btn {
         display: none;
@@ -2007,7 +2061,7 @@
       }
     }
 
-    @media (max-width: 500px) {
+    @media screen and (max-width: 500px) {
       .container {
         padding-inline: 16px;
       }
@@ -2047,36 +2101,111 @@
       }
 
       html, body {
-        background: #ffffff !important;
-        color: #0f172a !important;
+        overflow: visible !important;
+        height: auto !important;
+        width: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
 
       #print-resume-root {
         display: block !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
       }
 
       #print-resume-root .resume-sheet {
+        display: block !important;
         max-width: 100% !important;
         width: 100% !important;
         padding: 0 !important;
         margin: 0 !important;
         box-shadow: none !important;
         border-radius: 0 !important;
-        font-size: 9pt !important;
-        line-height: 1.38 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 8.8pt !important;
+        line-height: 1.36 !important;
+      }
+
+      #print-resume-root .rs-header {
+        text-align: center !important;
+        margin-bottom: 10pt !important;
       }
 
       #print-resume-root .rs-name {
-        font-size: 17pt !important;
+        font-size: 16.5pt !important;
+        margin-bottom: 3pt !important;
+      }
+
+      #print-resume-root .rs-contact {
+        font-size: 7.8pt !important;
+        line-height: 1.45 !important;
+        color: #1e293b !important;
+      }
+
+      #print-resume-root .rs-section {
+        margin-top: 9.5pt !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #print-resume-root .rs-section-title {
+        font-size: 9.4pt !important;
+        border-bottom: 1pt solid #0f172a !important;
+        padding-bottom: 1.5pt !important;
+        margin-bottom: 5pt !important;
+      }
+
+      #print-resume-root .rs-row {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: baseline !important;
+        gap: 10pt !important;
+        width: 100% !important;
+      }
+
+      #print-resume-root .rs-row-title {
+        font-size: 9.1pt !important;
+      }
+
+      #print-resume-root .rs-row-sub,
+      #print-resume-root .rs-stack-inline {
+        font-size: 8.3pt !important;
+      }
+
+      #print-resume-root .rs-row-right {
+        font-size: 8.3pt !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        text-align: right !important;
+      }
+
+      #print-resume-root .rs-bullets {
+        list-style: disc !important;
+        padding-left: 14pt !important;
+        margin: 3.5pt 0 0 0 !important;
       }
 
       #print-resume-root .rs-bullets li,
       #print-resume-root .rs-skills-list,
       #print-resume-root .rs-cert-list {
-        font-size: 8.5pt !important;
-        line-height: 1.36 !important;
+        font-size: 8.2pt !important;
+        line-height: 1.34 !important;
+        margin-bottom: 2.2pt !important;
+      }
+
+      #print-resume-root a {
+        color: #0f172a !important;
+        text-decoration: underline !important;
+        text-decoration-color: #94a3b8 !important;
       }
     }
   </style>
@@ -2742,7 +2871,7 @@
             <div>
               <div class="section-eyebrow" style="margin-bottom: 4px;">05 / Resume</div>
               <h2>Need a copy of my resume?</h2>
-              <p class="resume-file-meta">Siddhant_Kumar_Prajapati_Resume.pdf · 1 Page · ATS-Friendly PDF</p>
+              <p class="resume-file-meta">Siddhant_s_Resume.pdf · 1 Page · ATS-Friendly PDF</p>
             </div>
           </div>
           <div class="resume-banner-actions">
@@ -2989,6 +3118,25 @@
       <div class="modal-header">
         <span class="modal-filename" id="resumeModalTitle">Siddhant_s_Resume.pdf</span>
         <div class="modal-header-actions">
+          <div class="resume-view-toggle" id="resumeViewToggle" role="group" aria-label="Resume preview mode" hidden>
+            <button type="button" class="resume-view-btn" data-view="pdf" aria-pressed="false">Live PDF</button>
+            <button type="button" class="resume-view-btn active" data-view="text" aria-pressed="true">Text View</button>
+          </div>
+          <a
+            href="./Siddhant_s_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary btn-sm"
+            id="openPdfTabLink"
+            hidden
+          >
+            Open PDF
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
           <button type="button" class="btn btn-primary btn-sm" data-action="download-resume">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -3009,15 +3157,16 @@
         </div>
       </div>
 
-      <div class="resume-viewport">
+      <div class="resume-viewport" id="resumeViewport">
+        <iframe id="resumePdfFrame" class="resume-pdf-frame" title="Siddhant Kumar Prajapati Resume PDF" hidden></iframe>
         <article class="resume-sheet" id="resumeSheetSource" aria-label="Formatted 1-page resume of Siddhant Kumar Prajapati">
           <header class="rs-header">
             <h1 class="rs-name">SIDDHANT KUMAR PRAJAPATI</h1>
             <div class="rs-contact">
-              +91-7319991275<span class="rs-sep">|</span>Bengaluru, Karnataka
+              Bengaluru, Karnataka<span class="rs-sep">|</span><a href="tel:+917319991275">+91-7319991275</a><span class="rs-sep">|</span><a href="mailto:siddhantkumarprajapaticse2024@gmail.com">siddhantkumarprajapaticse2024@gmail.com</a>
             </div>
             <div class="rs-contact">
-              <a href="mailto:siddhantkumarprajapaticse2024@gmail.com">siddhantkumarprajapaticse2024@gmail.com</a><span class="rs-sep">|</span><a href="https://linkedin.com/in/siddhant-prajapati-680baa225" target="_blank" rel="noopener noreferrer">linkedin.com/in/siddhant-prajapati-680baa225</a><span class="rs-sep">|</span><a href="https://github.com/Siddhant0087" target="_blank" rel="noopener noreferrer">github.com/Siddhant0087</a>
+              <a href="https://linkedin.com/in/siddhant-prajapati-680baa225" target="_blank" rel="noopener noreferrer">linkedin.com/in/siddhant-prajapati-680baa225</a><span class="rs-sep">|</span><a href="https://github.com/Siddhant0087" target="_blank" rel="noopener noreferrer">github.com/Siddhant0087</a><span class="rs-sep">|</span><a href="https://siddhant0087.github.io/" target="_blank" rel="noopener noreferrer">siddhant0087.github.io</a>
             </div>
           </header>
 
@@ -3137,8 +3286,18 @@
       var PHONE = '+91-7319991275';
       var GITHUB_URL = 'https://github.com/Siddhant0087';
       var LINKEDIN_URL = 'https://linkedin.com/in/siddhant-prajapati-680baa225';
+      var PORTFOLIO_URL = 'https://siddhant0087.github.io/';
       var HOSTED_PDF_PATH = './Siddhant_s_Resume.pdf';
+      var PDF_CACHE_BUST = String(Date.now());
       var hostedPdfAvailable = false;
+      var hostedPdfPromise = null;
+      var currentResumeView = 'text';
+      var userPickedResumeView = false;
+      var pdfFrameLoaded = false;
+
+      function getHostedPdfUrl(hash) {
+        return HOSTED_PDF_PATH + '?v=' + PDF_CACHE_BUST + (hash || '');
+      }
 
       var API_TABS = {
         profile: {
@@ -3153,7 +3312,8 @@
             location: 'Bengaluru, Karnataka',
             period: 'June 2025 – Present',
             email: EMAIL,
-            phone: PHONE
+            phone: PHONE,
+            portfolio: 'https://siddhant0087.github.io'
           }
         },
         stack: {
@@ -3172,10 +3332,10 @@
           status: '200 OK · application/pdf',
           showDownload: true,
           data: {
-            filename: 'Siddhant_Kumar_Prajapati_Resume.pdf',
+            filename: 'Siddhant_s_Resume.pdf',
             format: 'A4 · Single Page · ATS-Friendly',
             selectableText: true,
-            clickableLinks: ['Email', 'LinkedIn', 'GitHub'],
+            clickableLinks: ['Email', 'LinkedIn', 'GitHub', 'Portfolio'],
             education: 'B.E. Computer Science (7.46 / 10)',
             certifications: 3,
             action: 'Click "GET PDF" below to download'
@@ -3326,28 +3486,55 @@
          DUAL-MODE RESUME PDF DOWNLOAD (HOSTED PDF -> jsPDF -> PRINT FALLBACK)
          ---------------------------------------------------------------------- */
       function checkHostedPdf() {
-        if (!window.location.protocol || window.location.protocol.indexOf('http') !== 0) {
-          return;
+        if (hostedPdfPromise) {
+          return hostedPdfPromise;
+        }
+        if (
+          !window.location.protocol ||
+          window.location.protocol.indexOf('http') !== 0 ||
+          typeof fetch !== 'function'
+        ) {
+          hostedPdfPromise = Promise.resolve(false);
+          return hostedPdfPromise;
         }
         try {
           var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
           var timer = controller ? setTimeout(function () { controller.abort(); }, 1500) : null;
-          fetch(HOSTED_PDF_PATH, {
+          hostedPdfPromise = fetch(HOSTED_PDF_PATH, {
             method: 'HEAD',
+            cache: 'no-store',
             signal: controller ? controller.signal : undefined
           })
             .then(function (res) {
               if (timer) clearTimeout(timer);
               var ct = (res.headers.get('content-type') || '').toLowerCase();
-              if (res.ok && ct.indexOf('pdf') !== -1) {
-                hostedPdfAvailable = true;
-              }
+              hostedPdfAvailable = Boolean(
+                res.ok && (ct.indexOf('pdf') !== -1 || ct.indexOf('octet-stream') !== -1)
+              );
+              return hostedPdfAvailable;
             })
             .catch(function () {
               if (timer) clearTimeout(timer);
+              hostedPdfAvailable = false;
+              return false;
             });
         } catch (e) {
-          // Silently stay on jsPDF generation mode
+          hostedPdfAvailable = false;
+          hostedPdfPromise = Promise.resolve(false);
+        }
+        return hostedPdfPromise;
+      }
+
+      /** Clones #resumeSheetSource into the hidden print-only root container. */
+      function syncPrintResume() {
+        var source = document.getElementById('resumeSheetSource');
+        var printRoot = document.getElementById('print-resume-root');
+        if (source && printRoot) {
+          var clone = source.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.removeAttribute('hidden');
+          printRoot.innerHTML = '';
+          printRoot.appendChild(clone);
         }
       }
 
@@ -3410,8 +3597,9 @@
         var marginX = 12;
         var rightEdge = pageW - marginX;
         var y = 16;
-        var bodySize = 8.6;
-        var lh = 3.9;
+        var bodySize = 8.4;
+        var lh = 3.85;
+        var sep = '   |   ';
 
         // ---- HEADER ----
         doc.setFont('helvetica', 'bold');
@@ -3420,41 +3608,58 @@
         doc.text('SIDDHANT KUMAR PRAJAPATI', pageW / 2, y, { align: 'center' });
         y += 5.3;
 
+        // Helper to draw a centered row of plain text and clickable links
+        function drawCenteredContactRow(items, rowY) {
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(8.2);
+          var sepW = doc.getTextWidth(sep);
+          var totalW = items.reduce(function (sum, item, idx) {
+            return sum + doc.getTextWidth(item.label) + (idx < items.length - 1 ? sepW : 0);
+          }, 0);
+          var cx = (pageW - totalW) / 2;
+
+          items.forEach(function (item, idx) {
+            var lw = doc.getTextWidth(item.label);
+            if (item.url) {
+              doc.setTextColor(15, 23, 42);
+              doc.textWithLink(item.label, cx, rowY, { url: item.url });
+              doc.setDrawColor(148, 163, 184);
+              doc.setLineWidth(0.18);
+              doc.line(cx, rowY + 0.55, cx + lw, rowY + 0.55);
+            } else {
+              doc.setTextColor(51, 65, 85);
+              doc.text(item.label, cx, rowY);
+            }
+            cx += lw;
+            if (idx < items.length - 1) {
+              doc.setTextColor(148, 163, 184);
+              doc.text(sep, cx, rowY);
+              cx += sepW;
+            }
+          });
+        }
+
         // Contact line 1
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8.5);
-        doc.setTextColor(51, 65, 85);
-        doc.text(PHONE + '   |   Bengaluru, Karnataka', pageW / 2, y, { align: 'center' });
-        y += 4.1;
+        drawCenteredContactRow(
+          [
+            { label: 'Bengaluru, Karnataka', url: null },
+            { label: PHONE, url: null },
+            { label: EMAIL, url: 'mailto:' + EMAIL }
+          ],
+          y
+        );
+        y += 4.2;
 
-        // Contact line 2 with clickable link annotations
-        var linkItems = [
-          { label: EMAIL, url: 'mailto:' + EMAIL },
-          { label: 'linkedin.com/in/siddhant-prajapati-680baa225', url: LINKEDIN_URL },
-          { label: 'github.com/Siddhant0087', url: GITHUB_URL }
-        ];
-        var sep = '   |   ';
-        var sepW = doc.getTextWidth(sep);
-        var totalW = linkItems.reduce(function (sum, item, idx) {
-          return sum + doc.getTextWidth(item.label) + (idx < linkItems.length - 1 ? sepW : 0);
-        }, 0);
-        var lx = (pageW - totalW) / 2;
-
-        linkItems.forEach(function (item, idx) {
-          var lw = doc.getTextWidth(item.label);
-          doc.setTextColor(15, 23, 42);
-          doc.textWithLink(item.label, lx, y, { url: item.url });
-          doc.setDrawColor(148, 163, 184);
-          doc.setLineWidth(0.18);
-          doc.line(lx, y + 0.55, lx + lw, y + 0.55);
-          lx += lw;
-          if (idx < linkItems.length - 1) {
-            doc.setTextColor(148, 163, 184);
-            doc.text(sep, lx, y);
-            lx += sepW;
-          }
-        });
-        y += 7.4;
+        // Contact line 2 with clickable links
+        drawCenteredContactRow(
+          [
+            { label: 'linkedin.com/in/siddhant-prajapati-680baa225', url: LINKEDIN_URL },
+            { label: 'github.com/Siddhant0087', url: GITHUB_URL },
+            { label: 'siddhant0087.github.io', url: PORTFOLIO_URL }
+          ],
+          y
+        );
+        y += 7.2;
 
         // ---- EXPERIENCE ----
         y = drawSectionHeader(doc, 'Experience', marginX, rightEdge, y);
@@ -3601,33 +3806,53 @@
           y += 5.1;
         });
 
-        doc.save('Siddhant_Kumar_Prajapati_Resume.pdf');
-        showToast('Downloaded Siddhant_Kumar_Prajapati_Resume.pdf');
+        doc.save('Siddhant_s_Resume.pdf');
+        showToast('Downloaded Siddhant_s_Resume.pdf');
       }
 
       function downloadResume() {
-        if (hostedPdfAvailable) {
-          var link = document.createElement('a');
-          link.href = HOSTED_PDF_PATH;
-          link.download = 'Siddhant_s_Resume.pdf';
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          showToast('Downloading Siddhant_s_Resume.pdf');
-          return;
-        }
-
-        if (window.jspdf && window.jspdf.jsPDF) {
-          try {
-            generateResumePdf();
+        checkHostedPdf().then(function (available) {
+          if (available) {
+            var link = document.createElement('a');
+            link.href = getHostedPdfUrl();
+            link.download = 'Siddhant_s_Resume.pdf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Downloading Siddhant_s_Resume.pdf');
             return;
-          } catch (err) {
-            // Fall through to print dialog if generation fails unexpectedly
           }
-        }
 
-        showToast('Opening print dialog to save resume as PDF...');
-        window.print();
+          if (window.jspdf && window.jspdf.jsPDF) {
+            try {
+              generateResumePdf();
+              return;
+            } catch (err) {
+              // Fall through to print dialog if generation fails unexpectedly
+            }
+          }
+
+          showToast('Opening print dialog to save resume as PDF...');
+          syncPrintResume();
+          window.print();
+        });
+      }
+
+      function printResume() {
+        checkHostedPdf().then(function (available) {
+          var frame = document.getElementById('resumePdfFrame');
+          if (available && currentResumeView === 'pdf' && frame && frame.src) {
+            try {
+              frame.contentWindow.focus();
+              frame.contentWindow.print();
+              return;
+            } catch (err) {
+              // Fall through to HTML print view if iframe printing is blocked
+            }
+          }
+          syncPrintResume();
+          window.print();
+        });
       }
 
       /* ----------------------------------------------------------------------
@@ -3755,7 +3980,61 @@
 
       var resumeModal = document.getElementById('resumeModal');
       var resumeModalClose = document.getElementById('resumeModalClose');
+      var resumeViewport = document.getElementById('resumeViewport');
+      var resumePdfFrame = document.getElementById('resumePdfFrame');
+      var resumeSheetSource = document.getElementById('resumeSheetSource');
+      var resumeViewToggle = document.getElementById('resumeViewToggle');
+      var openPdfTabLink = document.getElementById('openPdfTabLink');
+      var resumeViewBtns = document.querySelectorAll('.resume-view-btn');
       var lastFocused = null;
+
+      function setResumeView(view) {
+        currentResumeView = view === 'pdf' ? 'pdf' : 'text';
+        var showPdf = currentResumeView === 'pdf';
+
+        if (showPdf && !pdfFrameLoaded) {
+          resumePdfFrame.src = getHostedPdfUrl('#view=FitH');
+          pdfFrameLoaded = true;
+        }
+
+        resumeViewport.classList.toggle('pdf-mode', showPdf);
+        resumePdfFrame.hidden = !showPdf;
+        resumeSheetSource.hidden = showPdf;
+
+        resumeViewBtns.forEach(function (btn) {
+          var active = btn.getAttribute('data-view') === currentResumeView;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+      }
+
+      function openResumeModal() {
+        var isMobilePdf =
+          window.innerWidth <= 780 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+        // Show crisp Text View immediately so the modal is never blank
+        if (!userPickedResumeView) {
+          setResumeView('text');
+        }
+        openBackdrop(resumeModal, resumeModalClose);
+
+        checkHostedPdf().then(function (available) {
+          if (!available) return;
+          resumeViewToggle.hidden = false;
+          openPdfTabLink.href = getHostedPdfUrl();
+          openPdfTabLink.hidden = false;
+          if (!userPickedResumeView && !isMobilePdf) {
+            setResumeView('pdf');
+          }
+        });
+      }
+
+      resumeViewBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          userPickedResumeView = true;
+          setResumeView(btn.getAttribute('data-view'));
+        });
+      });
 
       function openBackdrop(el, focusTarget) {
         lastFocused = document.activeElement;
@@ -3886,7 +4165,7 @@
       });
 
       document.getElementById('printResumeBtn').addEventListener('click', function () {
-        window.print();
+        printResume();
       });
 
       document.addEventListener('keydown', function (e) {
@@ -3908,7 +4187,7 @@
       document.querySelectorAll('[data-action="preview-resume"]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           closeMobileDrawer();
-          openBackdrop(resumeModal, resumeModalClose);
+          openResumeModal();
         });
       });
 
@@ -3999,14 +4278,8 @@
          ---------------------------------------------------------------------- */
       function init() {
         // Sync crisp resume sheet into hidden print-only container
-        var source = document.getElementById('resumeSheetSource');
-        var printRoot = document.getElementById('print-resume-root');
-        if (source && printRoot) {
-          var clone = source.cloneNode(true);
-          clone.removeAttribute('id');
-          printRoot.innerHTML = '';
-          printRoot.appendChild(clone);
-        }
+        syncPrintResume();
+        window.addEventListener('beforeprint', syncPrintResume);
 
         // Silently probe for hosted PDF when served over HTTP/HTTPS
         checkHostedPdf();
